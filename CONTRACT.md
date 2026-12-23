@@ -896,3 +896,7 @@ Nothing below has been executed. Verification follows the four gates of the deve
 | G4 | Real cooperating owners for selected modes (stock conversion, booking race and cancellation, bilateral transfer, external authority cut-over, rollback); absent-provider and partial-failure behaviour; host composition within the 50-line ceiling; compatible upgrade without consumer change |
 
 Sources for terms and standards are listed in [RESOURCES.md](RESOURCES.md). No statement here is legal advice or certification of compliance with any asset, safety or data-protection law.
+
+### Booking-managed owner evidence — dependency reconciliation
+
+A Booking-managed allocation requires the existing ownerEvidence binding and verified reservation evidence for that particular mode. This is an independent source read-back contribution, not a dependency on the Booking package or its bootstrap. The provisional Booking transaction commits before dispatch and the verification path never calls back into the initiating allocation request. A verified committed intent proves only that stage, not final confirmation; final Booking confirmation follows the qualified Asset allocation. Refuse dependent firm use on missing, stale, mismatched or uncertain evidence; retain obligations for reconciliation. The proposed catalogue correction is architecture PR #191. No change to allocation/custody authority, permission or native operation.

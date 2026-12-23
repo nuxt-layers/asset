@@ -311,16 +311,6 @@
       ],
       "purpose": "Stock conversion",
       "contractStatus": "unpublished"
-    },
-    {
-      "capability": "Booking",
-      "contractVersion": null,
-      "optional": true,
-      "interfaces": [
-        "reservation-confirmation"
-      ],
-      "purpose": "Booking-managed allocation",
-      "contractStatus": "unpublished"
     }
   ],
   "publicExports": [
