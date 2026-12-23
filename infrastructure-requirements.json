@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "artefact": "asset",
+  "requirements": [
+    {
+      "id": "asset-database",
+      "kind": "database",
+      "port": "database",
+      "contract": "CONTRACT.md",
+      "compatibility": "PostgreSQL 18 with transactions, constraints, row-level security, an asset schema, distinct migration and runtime roles, backup and restore",
+      "optional": false,
+      "failureBehavior": "Refuse composition or affected operations; no in-memory or file fallback"
+    },
+    {
+      "id": "asset-export-storage",
+      "kind": "object-storage",
+      "port": "storage",
+      "contract": "CONTRACT.md",
+      "compatibility": "Scoped private put, get and remove with expiry through the Storage contract",
+      "optional": true,
+      "failureBehavior": "Refuse or fail the export job; never publish a link",
+      "absenceBehavior": "Export content is produced at download time and no bytes are retained"
+    }
+  ]
+}
