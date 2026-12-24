@@ -184,7 +184,7 @@ Port rules: each call carries the effective deadline and cancellation signal. A 
 | `resolveCaller` | Authentication principal (version 2) with Identity scope | HTTP, screens | `asset.unauthenticated`; typed callers must still pass a server-built context |
 | `identity` | Identity directory `resolveActor`, `describeGroup` (contract 1), strong consistency for high and critical operations | All | Refuse |
 | `clock` | Clock `ClockPort` plus host time-quality evidence | All | `now()` failure refuses; `degraded` or `unknown` quality refuses time-sensitive commitments with `asset.time-unavailable` and marks calculated status `unknown` |
-| `uuid` | UUID Generator (unpublished) | All | Refuse creation |
+| `uuid` | UUID Generator (published target contract 1) | All | Refuse creation |
 | `digest` | Cryptographic `generateDigest`, profile `sha256-v1` | All commands | Refuse commands |
 | `audit` | Audit `submit` | All | As [Accountable evidence](#accountable-evidence) |
 | `diagnostics` | Logging (unpublished) | All | Degrade diagnostics; bounded retry; never roll back or recurse |
@@ -858,7 +858,7 @@ Status of each contract Asset consumes. "Outstanding" means a G2–G4 requiremen
 | Location | Target contract | Asset keeps placement and custody; consumes place references |
 | API Gateway | Target contract | Host consumes `contributions.api`; no runtime dependency |
 | Theme Manager, UI | Development increments; no single-call theme composition | Presentation activation blocked until resolved |
-| UUID Generator, Logging, Observability, Privacy, Legal Compliance, Workflow, Scheduler, Integrations, Search, Caching, Verification, Notifications, Help, Localisation, Inventory, Booking, Product, Party, Facility, Logistics, Warehouse, Manufacturing, Quality, Order, Invoice, Billing, Task, Office, Reporting | No published contract | Each owner publishes a contract that satisfies the port or exchange above; reconcile then |
+| Logging, Observability, Privacy, Legal Compliance, Workflow, Scheduler, Integrations, Search, Caching, Verification, Notifications, Help, Localisation, Inventory, Booking, Product, Party, Facility, Logistics, Warehouse, Manufacturing, Quality, Order, Invoice, Billing, Task, Office, Reporting | No published contract | Each owner publishes a contract that satisfies the port or exchange above; reconcile then |
 
 ## Lifecycle, shutdown and recovery
 
@@ -900,3 +900,11 @@ Sources for terms and standards are listed in [RESOURCES.md](RESOURCES.md). No s
 ### Booking-managed owner evidence — dependency reconciliation
 
 A Booking-managed allocation requires the existing ownerEvidence binding and verified reservation evidence for that particular mode. This is an independent source read-back contribution, not a dependency on the Booking package or its bootstrap. The provisional Booking transaction commits before dispatch and the verification path never calls back into the initiating allocation request. A verified committed intent proves only that stage, not final confirmation; final Booking confirmation follows the qualified Asset allocation. Refuse dependent firm use on missing, stale, mismatched or uncertain evidence; retain obligations for reconciliation. The proposed catalogue correction is architecture PR #191. No change to allocation/custody authority, permission or native operation.
+
+## UUID Generator dependency binding
+
+Provider: `UUIDGenerator` contract version 1 (`1.0.0-target`), root package `@nuxt-layers/uuid-generator`; consult its root `CONTRACT.md`. This is a required dependency for owned identifiers. The published target is sufficient for implementation and isolated contract substitutes, not proof of installed or operational compatibility.
+
+Use the synchronous `generate-uuid` operation, `generateUuid(version)` with the owner's selected supported version (4 or 7); where no limiting version is specified, the provider default is 7. Accept only `result.ok === true` with the selected or default supported version, RFC variant 2, canonical lowercase `result.value.text` and matching 16-octet bytes; project the text to any existing owner-local ID-only binding. Do not change existing owner-local signatures or pass business context into the UUID library. No new host business service or provider API is implied.
+
+Refuse the affected new allocation or admission using the owner's existing failure result; do not fabricate an identifier or silently fall back. Map `ok: false` or invalid provider output safely at the owner boundary without disclosing raw identifiers or provider exceptions. The record owner enforces scope and atomic uniqueness; retry a confirmed collision only within its bounded policy, never overwrite, and preserve an already allocated identifier on command replay or import. UUID validity does not grant access, prove existence, or establish trusted time. Test-only substitutes reproduce both successful and failed typed results; operational use requires independently accepted compatible revisions.
