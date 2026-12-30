@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "asset",
+  "name": "Asset",
+  "description": "Owns managed tangible and intangible asset identity, stewardship, rights and obligation references, custody, assignments, condition and lifecycle; not stock quantities or financial recognition.",
+  "kind": "capability",
+  "subtype": "service",
+  "classification": "domain",
+  "ownership": "domain",
+  "designRecord": "docs/capabilities/asset/capability-record.md",
+  "provides": [
+    {
+      "id": "asset-registry",
+      "type": "service",
+      "description": "Register, classify, identify and query managed assets."
+    },
+    {
+      "id": "asset-relationships",
+      "type": "service",
+      "description": "Manage time-bounded title claims, custody, management, rights and assignments."
+    },
+    {
+      "id": "asset-operations",
+      "type": "service",
+      "description": "Record condition, inspections, servicing and applicable entitlement observations."
+    },
+    {
+      "id": "asset-lifecycle",
+      "type": "service",
+      "description": "Control commissioning, suspension, transfer, renewal, disposal and corrections."
+    },
+    {
+      "id": "asset-evidence",
+      "type": "service",
+      "description": "Maintain scoped evidence associations, provenance and valuation references."
+    },
+    {
+      "id": "asset-integration",
+      "type": "service",
+      "description": "Govern scoped external authority, synchronisation and reconciliation."
+    },
+    {
+      "id": "asset-change",
+      "type": "event",
+      "description": "Publish confirmed source-owned lifecycle and stewardship changes."
+    },
+    {
+      "id": "asset-http",
+      "type": "http-api",
+      "description": "Authorised HTTP mapping of native operations."
+    },
+    {
+      "id": "asset-errors",
+      "type": "errors",
+      "description": "Source-owned error definitions and safe outcome projection."
+    },
+    {
+      "id": "asset-settings",
+      "type": "configuration",
+      "description": "Versioned Asset settings and effective policy."
+    },
+    {
+      "id": "asset-presentation",
+      "type": "presentation",
+      "description": "Native workspace and embeddable authorised views."
+    },
+    {
+      "id": "asset-report-source",
+      "type": "query",
+      "description": "Scoped native reports and qualified reporting source."
+    },
+    {
+      "id": "asset-discovery",
+      "type": "data",
+      "description": "Qualified discovery contributions and source eligibility."
+    },
+    {
+      "id": "asset-jobs",
+      "type": "service",
+      "description": "Durable job status, maintenance and recovery."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Versioned native help contributions."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Versioned native interface messages."
+    }
+  ],
+  "requires": [
+    {
+      "id": "identity",
+      "interface": "standing-query",
+      "optional": false,
+      "scope": "Trusted principal and scope",
+      "rationale": "Trusted principal and scope"
+    },
+    {
+      "id": "authentication",
+      "interface": "authentication-assertion",
+      "optional": false,
+      "scope": "Trusted caller assurance",
+      "rationale": "Trusted caller assurance"
+    },
+    {
+      "id": "authorisation",
+      "interface": "access-decision",
+      "optional": false,
+      "scope": "Current resource authority",
+      "rationale": "Current resource authority"
+    },
+    {
+      "id": "clock",
+      "interface": "current-time",
+      "optional": false,
+      "scope": "Qualified recorded and effective time",
+      "rationale": "Qualified recorded and effective time"
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-validation",
+      "optional": false,
+      "scope": "Validate instants and intervals",
+      "rationale": "Validate instants and intervals"
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-arithmetic",
+      "optional": false,
+      "scope": "Due and expiry calculations",
+      "rationale": "Due and expiry calculations"
+    },
+    {
+      "id": "random-signature",
+      "interface": "generate-uuid",
+      "optional": false,
+      "scope": "Owned identifiers",
+      "rationale": "Owned identifiers"
+    },
+    {
+      "id": "cryptographic",
+      "interface": "content-digests",
+      "optional": false,
+      "scope": "Canonical intent commitments",
+      "rationale": "Canonical intent commitments"
+    },
+    {
+      "id": "error-normalisation",
+      "interface": "normalise-error",
+      "optional": false,
+      "scope": "Safe source error projection",
+      "rationale": "Safe source error projection"
+    },
+    {
+      "id": "audit",
+      "interface": "evidence-intake",
+      "optional": false,
+      "scope": "Operational independent evidence",
+      "rationale": "Operational independent evidence"
+    },
+    {
+      "id": "logging",
+      "interface": "diagnostic-intake",
+      "optional": false,
+      "scope": "Operational diagnostics binding",
+      "rationale": "Operational diagnostics binding"
+    },
+    {
+      "id": "configuration",
+      "interface": "effective-settings",
+      "optional": false,
+      "scope": "Governed operational settings",
+      "rationale": "Governed operational settings"
+    },
+    {
+      "id": "configuration",
+      "interface": "setting-declaration",
+      "optional": false,
+      "scope": "Asset settings declaration",
+      "rationale": "Asset settings declaration"
+    },
+    {
+      "id": "iam-integration",
+      "interface": "caller-resolution",
+      "optional": true,
+      "scope": "Host-selected suite binding",
+      "rationale": "Host-selected suite binding",
+      "absenceMode": "Use documented direct IAM ports."
+    },
+    {
+      "id": "iam-integration",
+      "interface": "access-decision-port",
+      "optional": true,
+      "scope": "Host-selected suite binding",
+      "rationale": "Host-selected suite binding",
+      "absenceMode": "Use documented direct Authorisation port."
+    },
+    {
+      "id": "privacy",
+      "interface": "disclosure-constraint",
+      "optional": true,
+      "scope": "Applicable protected data",
+      "rationale": "Applicable protected data",
+      "absenceMode": "Refuse affected disclosure."
+    },
+    {
+      "id": "privacy",
+      "interface": "retention-coordination",
+      "optional": true,
+      "scope": "Applicable retention and rights",
+      "rationale": "Applicable retention and rights",
+      "absenceMode": "Refuse affected disposition."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "qualified-constraint",
+      "optional": true,
+      "scope": "Applicable legal controls",
+      "rationale": "Applicable legal controls",
+      "absenceMode": "Refuse affected regulated decision."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "hold-instruction",
+      "optional": true,
+      "scope": "Applicable preservation",
+      "rationale": "Applicable preservation",
+      "absenceMode": "Retain and refuse uncertain disposition."
+    },
+    {
+      "id": "workflow",
+      "interface": "approval-outcome",
+      "optional": true,
+      "scope": "Policy-mandated procedure",
+      "rationale": "Policy-mandated procedure",
+      "absenceMode": "Refuse affected completion."
+    },
+    {
+      "id": "scheduler",
+      "interface": "schedule-registration",
+      "optional": true,
+      "scope": "Unattended maintenance",
+      "rationale": "Unattended maintenance",
+      "absenceMode": "Use manual maintenance and live due evaluation."
+    },
+    {
+      "id": "scheduler",
+      "interface": "occurrence-dispatch",
+      "optional": true,
+      "scope": "Unattended maintenance",
+      "rationale": "Unattended maintenance",
+      "absenceMode": "No unattended execution."
+    },
+    {
+      "id": "message-queue",
+      "interface": "message-handoff",
+      "optional": true,
+      "scope": "Distributed relay",
+      "rationale": "Distributed relay",
+      "absenceMode": "Retain local source outbox; no distributed delivery."
+    },
+    {
+      "id": "integrations",
+      "interface": "provider-operation",
+      "optional": true,
+      "scope": "External provider mode",
+      "rationale": "External provider mode",
+      "absenceMode": "Native mode remains; external authority changes pending or refused."
+    },
+    {
+      "id": "integrations",
+      "interface": "callback-intake",
+      "optional": true,
+      "scope": "External confirmations",
+      "rationale": "External confirmations",
+      "absenceMode": "No external confirmation."
+    },
+    {
+      "id": "search",
+      "interface": "search-query",
+      "optional": true,
+      "scope": "Reusable free-text discovery",
+      "rationale": "Reusable free-text discovery",
+      "absenceMode": "Native exact and structured browse only."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-read",
+      "optional": true,
+      "scope": "Selected derived acceleration",
+      "rationale": "Selected derived acceleration",
+      "absenceMode": "Read authoritative source."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-write",
+      "optional": true,
+      "scope": "Selected derived acceleration",
+      "rationale": "Selected derived acceleration",
+      "absenceMode": "Bypass cache."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-invalidation",
+      "optional": true,
+      "scope": "Selected derived acceleration",
+      "rationale": "Selected derived acceleration",
+      "absenceMode": "Disable affected cache."
+    },
+    {
+      "id": "storage",
+      "interface": "file-delivery",
+      "optional": true,
+      "scope": "Selected evidence/byte exchange",
+      "rationale": "Selected evidence/byte exchange",
+      "absenceMode": "No protected external file delivery."
+    },
+    {
+      "id": "verification",
+      "interface": "qualified-finding",
+      "optional": true,
+      "scope": "Selected qualified claim",
+      "rationale": "Selected qualified claim",
+      "absenceMode": "Unknown evidence; refuse dependent commitment."
+    },
+    {
+      "id": "notifications",
+      "interface": "notice-intake",
+      "optional": true,
+      "scope": "Selected delivery",
+      "rationale": "Selected delivery",
+      "absenceMode": "Native due list; no delivery claim."
+    },
+    {
+      "id": "observability",
+      "interface": "signal-intake",
+      "optional": true,
+      "scope": "Selected monitoring",
+      "rationale": "Selected monitoring",
+      "absenceMode": "Report local readiness and degraded telemetry."
+    },
+    {
+      "id": "theme-manager",
+      "interface": "effective-theme",
+      "optional": true,
+      "scope": "Native workspace enabled",
+      "rationale": "Native workspace enabled",
+      "absenceMode": "Headless remains; GUI unavailable."
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "scope": "Native workspace enabled",
+      "rationale": "Native workspace enabled",
+      "absenceMode": "Headless remains; GUI unavailable."
+    },
+    {
+      "id": "help",
+      "interface": "contextual-help",
+      "optional": true,
+      "scope": "Host help presentation",
+      "rationale": "Host help presentation",
+      "absenceMode": "Own source help contributions remain available."
+    },
+    {
+      "id": "localisation",
+      "interface": "translation-handoff",
+      "optional": true,
+      "scope": "Selected content translation",
+      "rationale": "Selected content translation",
+      "absenceMode": "Preserve source content."
+    },
+    {
+      "id": "inventory",
+      "interface": "stock-movement",
+      "optional": true,
+      "scope": "Selected stock conversion",
+      "rationale": "Selected stock conversion",
+      "absenceMode": "Refuse dependent conversion."
+    },
+    {
+      "id": "inventory",
+      "interface": "stock-reservation",
+      "optional": true,
+      "scope": "Selected stock conversion",
+      "rationale": "Selected stock conversion",
+      "absenceMode": "Refuse dependent conversion."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "accounting",
+      "type": "information-exchange",
+      "rationale": "Accounting owns carrying amounts, depreciation and financial treatment; Asset supplies operational evidence."
+    },
+    {
+      "target": "inventory",
+      "type": "information-exchange",
+      "rationale": "Stock and individually managed asset authority remain separate; conversion requires controlled handover."
+    },
+    {
+      "target": "product",
+      "type": "information-exchange",
+      "rationale": "Product owns item/model specifications; individual asset identity remains Asset-owned."
+    },
+    {
+      "target": "party",
+      "type": "information-exchange",
+      "rationale": "Qualified party references are distinct from claims of asset title."
+    },
+    {
+      "target": "identity",
+      "type": "information-exchange",
+      "rationale": "Trusted context, effective time, policy and qualified evidence constrain stewardship."
+    },
+    {
+      "target": "authentication",
+      "type": "information-exchange",
+      "rationale": "Trusted context, effective time, policy and qualified evidence constrain stewardship."
+    },
+    {
+      "target": "authorisation",
+      "type": "information-exchange",
+      "rationale": "Trusted context, effective time, policy and qualified evidence constrain stewardship."
+    },
+    {
+      "target": "configuration",
+      "type": "information-exchange",
+      "rationale": "Trusted context, effective time, policy and qualified evidence constrain stewardship."
+    },
+    {
+      "target": "clock",
+      "type": "information-exchange",
+      "rationale": "Trusted context, effective time, policy and qualified evidence constrain stewardship."
+    },
+    {
+      "target": "privacy",
+      "type": "information-exchange",
+      "rationale": "Trusted context, effective time, policy and qualified evidence constrain stewardship."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "information-exchange",
+      "rationale": "Trusted context, effective time, policy and qualified evidence constrain stewardship."
+    },
+    {
+      "target": "verification",
+      "type": "information-exchange",
+      "rationale": "Trusted context, effective time, policy and qualified evidence constrain stewardship."
+    },
+    {
+      "target": "booking",
+      "type": "information-exchange",
+      "rationale": "Booking owns reservation and priority; Asset owns allocation and custody. A configured Booking-managed operation requires verified source evidence via Asset's host-bound independent ownerEvidence port, not a reciprocal package or bootstrap dependency. No dependent firm use without qualification."
+    },
+    {
+      "target": "location",
+      "type": "information-exchange",
+      "rationale": "Reservation eligibility, place, operational site and transport evidence do not transfer custody or title."
+    },
+    {
+      "target": "facility",
+      "type": "information-exchange",
+      "rationale": "Reservation eligibility, place, operational site and transport evidence do not transfer custody or title."
+    },
+    {
+      "target": "logistics",
+      "type": "information-exchange",
+      "rationale": "Reservation eligibility, place, operational site and transport evidence do not transfer custody or title."
+    },
+    {
+      "target": "publisher",
+      "type": "information-exchange",
+      "rationale": "Source-owned documents and bytes are referenced rather than duplicated."
+    },
+    {
+      "target": "media",
+      "type": "information-exchange",
+      "rationale": "Source-owned documents and bytes are referenced rather than duplicated."
+    },
+    {
+      "target": "storage",
+      "type": "information-exchange",
+      "rationale": "Source-owned documents and bytes are referenced rather than duplicated."
+    },
+    {
+      "target": "integrations",
+      "type": "information-exchange",
+      "rationale": "Optional external asset authority requires controlled scope and reconciliation."
+    },
+    {
+      "target": "audit",
+      "type": "information-exchange",
+      "rationale": "Evidence custody, diagnostics and derived reports remain independent."
+    },
+    {
+      "target": "logging",
+      "type": "information-exchange",
+      "rationale": "Evidence custody, diagnostics and derived reports remain independent."
+    },
+    {
+      "target": "observability",
+      "type": "information-exchange",
+      "rationale": "Evidence custody, diagnostics and derived reports remain independent."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "rationale": "Evidence custody, diagnostics and derived reports remain independent."
+    },
+    {
+      "target": "office",
+      "type": "information-exchange",
+      "rationale": "Optional host composition presents authorised asset information in group/place context."
+    },
+    {
+      "target": "random-signature",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "cryptographic",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "error-normalisation",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "iam-integration",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "scheduler",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "message-queue",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "search",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "caching",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "notifications",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "theme-manager",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "ui",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "help",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "localisation",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "quality",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "warehouse",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "manufacturing",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "order",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "invoice",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "billing",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    },
+    {
+      "target": "task",
+      "type": "information-exchange",
+      "rationale": "Scoped public contract or qualified owner exchange as defined in the Asset specification; no private persistence access."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0002",
+    "ADR-0005",
+    "ADR-0006",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0017",
+    "ADR-0018",
+    "ADR-0019",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": [],
+  "presentation": "optional",
+  "implementation": [
+    "typescript",
+    "nuxt-layer"
+  ]
+}
